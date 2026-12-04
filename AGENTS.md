@@ -57,6 +57,7 @@ Every fact lives in exactly one of these; the others link to it.
 - **Two production test seams, and no more**: `CLEANUP_DURATION_MS` and `reapScheduler`; a third is a design change, not a test fix.
 - **The Maven group id squashes, the Java package stays dotted** — `com.github.mvysny.vaadintabscope:tab-scope`, package `com.github.mvysny.vaadin.tabscope`, after `jdbi-orm-vaadin`.
 - **Only `tab-scope` is published**; `testapp` never calls the root build's `ext["publishing"]`.
+- **`testapp/src/main/bundles/prod.bundle` is committed**, so production builds skip npm and Vite; after a Vaadin bump or a frontend change, commit the one the next production build rewrites.
 - **A release is written in `CHANGELOG.md` first**, and the GitHub release notes are that section verbatim.
 
 ## Commands

@@ -31,13 +31,16 @@ jobs:
       with:
         java-version: ${{ matrix.java }}
         distribution: 'temurin'
-    - name: Cache Gradle packages
+    # Not gradle/actions/setup-gradle: from v6 on, its caching is a proprietary component under Gradle's Terms of Use.
+    - name: Cache Gradle and Vaadin downloads
       uses: actions/cache@v6
       with:
         path: |
           ~/.gradle/caches
           ~/.gradle/wrapper
-        key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle', 'gradle/wrapper/gradle-wrapper.properties') }}
+          ~/.vaadin
+        key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle.kts', 'gradle/libs.versions.toml', 'gradle/wrapper/gradle-wrapper.properties') }}
+        restore-keys: ${{ runner.os }}-gradle-
     - name: Build with Gradle
       run: ./gradlew clean build '-Pvaadin.productionMode' --no-daemon --no-watch-fs
 
