@@ -65,6 +65,7 @@ Every fact lives in exactly one of these; the others link to it.
 - `./gradlew :tab-scope:test` — library tests only, no frontend build.
 - `./gradlew :testapp:test --tests testapp.MainViewTest` — a single test.
 - `./gradlew :testapp:run` — the demo on http://localhost:8080; add `-Pvaadin.productionMode` for a production build.
+- `./gradlew stage` — the production install of the demo that v-herd.app's buildpack builds; the `Procfile` starts it on `$PORT`, `system.properties` pins Java 21.
 - `./gradlew designTripwires` — the doc-layer checks alone; it runs `design/verify_design_tripwires.sh`, which also works standalone.
 - `docker build -t test/vaadin-tab-scope:latest . && docker run --rm -ti -p8080:8080 test/vaadin-tab-scope`
 

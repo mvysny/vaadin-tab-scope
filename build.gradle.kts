@@ -13,7 +13,7 @@ defaultTasks("clean", "build")
 // caps hold, CLAUDE.md is a symlink to AGENTS.md. The bash script is the single implementation;
 // this task only runs it, hooked onto `check` so `./gradlew build` covers it. Skipped outside a
 // git checkout (the script enumerates via `git ls-files`), so a source-tarball build still works.
-val designTripwires = tasks.register<Exec>("designTripwires") {
+val designTripwires: TaskProvider<Exec> = tasks.register<Exec>("designTripwires") {
     group = "verification"
     description = "Design docs: cited slugs resolve, headings and caps hold, CLAUDE.md is a symlink"
     workingDir = rootDir
@@ -21,6 +21,14 @@ val designTripwires = tasks.register<Exec>("designTripwires") {
     onlyIf { rootDir.resolve(".git").exists() }
 }
 tasks.named("check") { dependsOn(designTripwires) }
+
+// v-herd.app builds the demo with a Heroku buildpack, which runs `./gradlew stage` at the root and
+// starts what the `Procfile` names; `testapp` switches to production mode when it sees this task.
+tasks.register("stage") {
+    group = "build"
+    description = "Installs the testapp demo as a production build, for v-herd.app"
+    dependsOn(":testapp:installDist")
+}
 
 allprojects {
     group = "com.github.mvysny.vaadintabscope"

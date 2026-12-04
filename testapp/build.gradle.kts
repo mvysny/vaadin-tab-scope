@@ -3,6 +3,12 @@ plugins {
     application
 }
 
+// The v-herd.app buildpack runs `./gradlew stage` without `-Pvaadin.productionMode`, and its
+// 256 MB box holds no dev server. Declared before `dependencies`, which reads it to drop vaadin-dev.
+vaadin {
+    productionMode = gradle.startParameter.taskNames.any { it.substringAfterLast(':') == "stage" }
+}
+
 dependencies {
     // the tab-scope library being demoed
     implementation(project(":tab-scope"))
