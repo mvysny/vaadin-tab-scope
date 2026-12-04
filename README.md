@@ -28,7 +28,7 @@ In Vaadin 23+, this is no longer the case. You barely use `UI` at all, and the
 This project implements **tab-scoped values** and **tab-scoped routes** and fixes both of
 those issues. Moreover, the implementation works correctly even without the `@PreserveOnRefresh` annotation.
 
-- [Live demo at v-herd](https://v-herd.eu/vaadin-tab-scope-example)
+- [Live demo at v-herd](https://vaadin-tab-scope.v-herd.app)
 - Background: [Tab Scope blog post](https://mvysny.github.io/vaadin-ui-scope/) and [issue #13468](https://github.com/vaadin/flow/issues/13468)
 - **How it actually works:** [design/architecture.md](design/architecture.md). Why it is built that
   way: [design/decisions.md](design/decisions.md). What Flow and the browsers actually do, with
