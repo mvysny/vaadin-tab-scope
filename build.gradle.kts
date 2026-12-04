@@ -13,7 +13,7 @@ defaultTasks("clean", "build")
 // caps hold, CLAUDE.md is a symlink to AGENTS.md. The bash script is the single implementation;
 // this task only runs it, hooked onto `check` so `./gradlew build` covers it. Skipped outside a
 // git checkout (the script enumerates via `git ls-files`), so a source-tarball build still works.
-val designTripwires by tasks.registering(Exec::class) {
+val designTripwires = tasks.register<Exec>("designTripwires") {
     group = "verification"
     description = "Design docs: cited slugs resolve, headings and caps hold, CLAUDE.md is a symlink"
     workingDir = rootDir
